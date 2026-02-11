@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Coach Web</title>
+    <style>
+        body { font-family: sans-serif; max-width: 600px; margin: 50px auto; padding: 20px; }
+        textarea { width: 100%; height: 100px; margin-bottom: 10px; }
+        #result { background: #f4f4f4; padding: 15px; border-radius: 8px; white-space: pre-wrap; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <h2>Interview Feedback</h2>
+    <textarea id="answerInput" placeholder="Type your answer..."></textarea>
+    <button onclick="getFeedback()">Get Feedback</button>
+    <div id="result">Results will appear here...</div>
+
+    <script>
+        async function getFeedback() {
+            const answer = document.getElementById('answerInput').value;
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerText = "Processing...";
+
+            const response = await fetch('http://127.0.0.1:8000/feedback', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ answer: answer })
+            });
+            
+            const data = await response.json();
+            resultDiv.innerText = data.feedback || data.error;
+        }
+    </script>
+</body>
+</html>

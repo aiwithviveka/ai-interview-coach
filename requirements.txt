@@ -1,0 +1,21 @@
+# UI and Web
+streamlit
+streamlit-webrtc
+av
+requests
+
+# Audio Processing (No FFmpeg required for SpeechRecognition)
+SpeechRecognition
+sounddevice
+soundfile
+scipy
+numpy<2.3
+
+# Computer Vision
+opencv-python-headless
+
+# AI and Logic
+python-dotenv
+fastapi
+uvicorn==0.28.1
+pydantic
